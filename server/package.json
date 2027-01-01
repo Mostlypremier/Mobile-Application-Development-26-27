@@ -1,0 +1,14 @@
+{
+  "name": "groupup-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API for the GroupUp looking-for-group app",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  }
+}

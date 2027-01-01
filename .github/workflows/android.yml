@@ -1,0 +1,26 @@
+# Builds an installable Android app without needing the Android SDK on your computer.
+# Before running it, add a repository variable called API_URL (Settings > Secrets and
+# variables > Actions > Variables) holding your server's https:// address.
+name: Android app
+on:
+  workflow_dispatch:
+  push: { tags: ["v*"] }
+permissions: { contents: read }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the server address
+        env: { API_URL: "${{ vars.API_URL }}" }
+        run: case "$API_URL" in https://*) ;; *) echo "::error::Set the repository variable API_URL to your server's https:// address first"; exit 1;; esac
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/setup-java@v4
+        with: { distribution: microsoft, java-version: 21 }
+      - run: dotnet workload install maui-android
+      - name: Get the Android SDK parts this project needs
+        run: dotnet build mobile/GroupUp.csproj -t:InstallAndroidDependencies -f net10.0-android -p:AcceptAndroidSDKLicenses=True -p:AndroidSdkDirectory=$ANDROID_HOME
+      - run: dotnet publish mobile/GroupUp.csproj -f net10.0-android -c Release -p:AndroidPackageFormats=apk -p:AndroidSdkDirectory=$ANDROID_HOME -p:ApiUrl=${{ vars.API_URL }} -o out
+      - uses: actions/upload-artifact@v4
+        with: { name: GroupUp-android, path: out/*-Signed.apk, if-no-files-found: error }

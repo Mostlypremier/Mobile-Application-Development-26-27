@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Server", "type": "node", "request": "launch", "program": "${workspaceFolder}/server/src/index.js", "console": "integratedTerminal" },
+    { "name": "Mobile app", "type": "maui", "request": "launch", "preLaunchTask": "maui: Build" }
+  ],
+  "compounds": [
+    { "name": "Server and mobile app", "configurations": ["Server", "Mobile app"], "stopAll": true }
+  ]
+}

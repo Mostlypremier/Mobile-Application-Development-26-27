@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GroupUp.MainPage"
+             BackgroundColor="{AppThemeBinding Light=#E8ECF3, Dark=#10172A}">
+
+    <!-- "All" keeps the page clear of the status bar and notch. On Android, KeyboardInsets.cs handles the keyboard. -->
+    <Grid SafeAreaEdges="All">
+        <!-- Shows Resources/Raw/wwwroot/index.html. -->
+        <HybridWebView x:Name="AppView" />
+    </Grid>
+
+</ContentPage>

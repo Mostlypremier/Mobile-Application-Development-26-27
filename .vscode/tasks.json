@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Server: start", "type": "shell", "command": "npm run dev", "options": { "cwd": "${workspaceFolder}/server" }, "isBackground": true, "problemMatcher": [] },
+    { "label": "Server: add demo players", "type": "shell", "command": "npm run seed", "options": { "cwd": "${workspaceFolder}/server" }, "problemMatcher": [] },
+    { "label": "Server: run tests", "type": "shell", "command": "npm test", "options": { "cwd": "${workspaceFolder}/server" }, "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Mobile: run on Android", "type": "shell", "command": "dotnet build mobile/GroupUp.csproj -t:Run -f net10.0-android", "problemMatcher": "$msCompile" },
+    { "label": "Phone: connect to local server", "type": "shell", "command": "adb reverse tcp:3000 tcp:3000", "problemMatcher": [] }
+  ]
+}

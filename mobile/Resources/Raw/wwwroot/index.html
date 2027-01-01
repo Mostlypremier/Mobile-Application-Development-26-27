@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- "app:" is the address the iOS app serves these files from. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' app:; img-src 'self' app: data: blob:; object-src 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#E8ECF3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10172A" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Find Overwatch players who fit how you play.">
+  <title>GroupUp</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="_framework/hybridwebview.js"></script>
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-action="skip">Skip to content</a>
+  <main id="main" tabindex="-1"><p class="loading">Loading</p></main>
+  <nav id="tabs" aria-label="Main" hidden></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <noscript>GroupUp needs JavaScript to run.</noscript>
+</body>
+</html>

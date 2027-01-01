@@ -1,0 +1,4 @@
+{
+  "dotnet.defaultSolution": "GroupUp.slnx",
+  "files.exclude": { "**/bin": true, "**/obj": true }
+}

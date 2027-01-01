@@ -1,0 +1,33 @@
+name: Tests
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm test
+        working-directory: server
+      - name: Two-player run-through in a browser
+        run: |
+          pip install playwright && playwright install --with-deps chromium
+          npm --prefix server run seed
+          AUTH_LIMIT=1000 npm --prefix server start &
+          sleep 3
+          python e2e/journey.py
+          python e2e/bridge.py
+          python e2e/regressions.py
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the container with a disk owned by root, as many hosts do
+        run: |
+          docker build -t groupup .
+          docker run -d --name app -p 3000:3000 --tmpfs /data:uid=0,gid=0,mode=755 groupup
+          sleep 5
+          docker logs app
+          curl --fail http://localhost:3000/api/health
+          test "$(docker exec app stat -c %U /data/groupup.db)" = node
